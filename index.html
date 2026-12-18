@@ -83,7 +83,25 @@ nav a:hover{color:var(--ink)}
 .prop p.precio{font-weight:600;color:var(--ink);font-size:1.05rem;margin-top:.5em}
 .prop a.consulta{display:inline-block;margin-top:10px;font-weight:600;font-size:.93rem}
 .prop.vendida:after{content:"Vendida";position:absolute;top:12px;left:12px;background:var(--brand);color:var(--brand-ink);padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
-.prop.vendida img,.prop.vendida .ph{opacity:.5}
+.prop.reservada:after{content:"Reservada";position:absolute;top:12px;left:12px;background:var(--sun);color:var(--sun-ink);padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+.prop.vendida img,.prop.vendida .ph,.prop.reservada img,.prop.reservada .ph{opacity:.5}
+.prop .tag{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sun-text);margin-bottom:.3em}
+.gal{position:relative;background:var(--line)}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack img{flex:0 0 100%;scroll-snap-align:start;cursor:zoom-in}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,35,60,.75);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.gbtn:focus-visible,.lb button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.gprev{left:8px}.gnext{right:8px}
+.gcount{position:absolute;right:10px;bottom:10px;background:rgba(20,35,60,.75);color:#fff;font-size:.78rem;padding:2px 10px;border-radius:999px;z-index:2}
+.lb{position:fixed;inset:0;background:rgba(8,14,26,.95);z-index:1000;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:94vw;max-height:86vh;object-fit:contain}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;border-radius:50%;width:46px;height:46px;font-size:26px;line-height:1}
+.lb .lx{top:14px;right:14px}.lb .lp{left:14px;top:50%;transform:translateY(-50%)}.lb .ln{right:14px;top:50%;transform:translateY(-50%)}
+.lb .lc{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem}
+.prop details{margin-top:10px}.prop summary{cursor:pointer;font-weight:600;font-size:.93rem}.prop details p{margin-top:.6em}
+.prop a.vid{display:inline-block;margin:10px 14px 0 0;font-weight:600;font-size:.93rem}
+.props-msg{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 0}
 .prop .ph{border:0;border-radius:0;border-bottom:2px dashed var(--line);aspect-ratio:4/3}
 .prop div.b{padding:16px 18px}
 .prop h3{font-size:1.05rem;margin:0 0 .2em}
@@ -139,51 +157,37 @@ footer a{margin-right:16px}
 
 <section id="propiedades"><div class="wrap">
   <h2>Propiedades destacadas</h2>
-  <p style="color:var(--muted)">Fotos y datos de cada propiedad. Los videos recorridos están en Instagram. Las propiedades de esta sección son ejemplos para la demo.</p>
+  <p style="color:var(--muted)">Fotos y datos de cada propiedad. Los videos recorridos están en Instagram.<span id="demoNote"></span></p>
   <!--
-  CÓMO AGREGAR UNA PROPIEDAD
-  1. Subí la foto al repositorio, dentro de la carpeta "fotos" (Add file > Upload files). Usá un nombre sin espacios ni tildes, por ejemplo casa-rivadavia.jpg
-  2. Copiá un bloque completo, desde "PROPIEDAD (copiar desde aquí)" hasta "hasta aquí", y pegalo debajo del último.
-  3. En el bloque pegado, reemplazá esta línea:
-        <div class="ph">Foto de la propiedad</div>
-     por esta, con el nombre de tu foto:
-        <img src="fotos/casa-rivadavia.jpg" alt="Casa en Rivadavia, frente">
-  4. Cambiá el título, la zona, los datos y el precio. No borres los signos < > ni las comillas.
-  5. Propiedad vendida: en la primera línea del bloque escribí <article class="prop vendida"> en lugar de <article class="prop">. Para sacarla de la web, borrá el bloque entero.
+  PROPIEDADES: se cargan desde la planilla de Google Sheets (CONFIG.propiedadesCsv, al final de la página).
+  Si CONFIG.propiedadesCsv está vacío, se muestran los bloques de ejemplo de abajo.
+  Para agregar, cambiar, reservar, marcar como vendida o despublicar, se edita la planilla: no hace falta tocar este código.
   -->
-  <div class="props">
+  <div class="props" id="props">
     <!-- ===== PROPIEDAD (copiar desde aquí) ===== -->
     <article class="prop">
-      <div class="ph">Foto de la propiedad</div>
+      <div class="gal" data-alt="Casa en Barrio Santo Domingo, Chimbas" data-fotos="fotos/casa-santo-domingo-01.jpg|fotos/casa-santo-domingo-02.jpg|fotos/casa-santo-domingo-03.jpg|fotos/casa-santo-domingo-04.jpg|fotos/casa-santo-domingo-05.jpg|fotos/casa-santo-domingo-06.jpg|fotos/casa-santo-domingo-07.jpg|fotos/casa-santo-domingo-08.jpg|fotos/casa-santo-domingo-09.jpg|fotos/casa-santo-domingo-10.jpg|fotos/casa-santo-domingo-11.jpg|fotos/casa-santo-domingo-12.jpg|fotos/casa-santo-domingo-13.jpg|fotos/casa-santo-domingo-14.jpg|fotos/casa-santo-domingo-15.jpg|fotos/casa-santo-domingo-16.jpg"><img src="fotos/casa-santo-domingo-01.jpg" alt="Casa en Barrio Santo Domingo, Chimbas"></div>
       <div class="b">
-        <h3>Casa en Rivadavia</h3>
-        <p class="zona">Rivadavia</p>
-        <p>3 dormitorios · 220 m² cubiertos</p>
-        <p class="precio">USD 95.000 (ejemplo)</p>
+        <p class="tag">Venta · Casa</p>
+        <h3>Casa en Barrio Santo Domingo, Chimbas</h3>
+        <p class="zona">A metros de la plaza · 5 min del centro</p>
+        <p>4 dormitorios · 2 baños a nuevo · 134 m² cubiertos · terreno de 274 m²</p>
+        <p class="precio">USD 88.000</p>
+        <details><summary>Ver descripción completa</summary><p>Excelente casa en venta ubicada en el Barrio Santo Domingo, Chimbas, a metros de la plaza y a tan solo 5 minutos del centro. La propiedad se destaca por su comodidad y por contar con sus 2 baños hechos a nuevo y todas las cañerías renovadas, lista para entrar a vivir sin preocupaciones. Dispone de 4 dormitorios, living, comedor, cocina y cochera cubierta. Hacia el exterior, ofrece un amplio fondo con jardín, parrillero y un quincho o depósito ideal para aprovechar en familia. Cuenta con todos los servicios y se desarrolla sobre un terreno de 274 m², con 134 m² cubiertos y 16 m² semicubiertos. ¡Una gran oportunidad en una excelente zona!</p></details>
         <a class="consulta" href="#contacto">Consultar por esta propiedad</a>
       </div>
     </article>
     <!-- ===== hasta aquí ===== -->
     <!-- ===== PROPIEDAD (copiar desde aquí) ===== -->
     <article class="prop">
-      <div class="ph">Foto de la propiedad</div>
+      <div class="gal" data-alt="Terreno en esquina en Santa Lucía" data-fotos="fotos/terreno-santa-lucia-01.jpg|fotos/terreno-santa-lucia-02.jpg|fotos/terreno-santa-lucia-03.jpg|fotos/terreno-santa-lucia-04.jpg|fotos/terreno-santa-lucia-05.jpg|fotos/terreno-santa-lucia-06.jpg"><img src="fotos/terreno-santa-lucia-01.jpg" alt="Terreno en esquina en Santa Lucía"></div>
       <div class="b">
-        <h3>Terreno en Marquesado</h3>
-        <p class="zona">Marquesado</p>
-        <p>600 m² · Apto para construir</p>
-        <p class="precio">USD 40.000 (ejemplo)</p>
-        <a class="consulta" href="#contacto">Consultar por esta propiedad</a>
-      </div>
-    </article>
-    <!-- ===== hasta aquí ===== -->
-    <!-- ===== PROPIEDAD (copiar desde aquí) ===== -->
-    <article class="prop">
-      <div class="ph">Foto de la propiedad</div>
-      <div class="b">
-        <h3>Departamento en Capital</h3>
-        <p class="zona">Capital</p>
-        <p>2 ambientes · 58 m²</p>
-        <p class="precio">USD 62.000 (ejemplo)</p>
+        <p class="tag">Venta · Terreno</p>
+        <h3>Terreno en esquina en Santa Lucía</h3>
+        <p class="zona">Cerca de calle Balcarce · 12 min del centro</p>
+        <p>894 m² · Luz y agua · Construcción de adobe al 30%</p>
+        <p class="precio">USD 42.000</p>
+        <details><summary>Ver descripción completa</summary><p>Excelente terreno en venta ubicado en Santa Lucía, a metros de calle Balcarce y cerca del salón Costa Galana, a tan solo 12 minutos del centro. El lote se encuentra en una zona sumamente tranquila, con ingreso por un hermoso bulevar arbolado, ideal para quienes proyectan construir su primera casa en un entorno natural y con fácil acceso. Se destaca por estar ubicado en esquina y contar con una amplia superficie de 894 m², lo que brinda múltiples posibilidades de diseño y aprovechamiento. Además, dispone de servicios de luz y agua, y ya incluye una construcción de adobe avanzada al 30% con su encadenado de cemento hecho, un gran punto de partida para tu proyecto. ¡Una excelente oportunidad para invertir o empezar a construir tu hogar!</p></details>
         <a class="consulta" href="#contacto">Consultar por esta propiedad</a>
       </div>
     </article>
@@ -296,7 +300,9 @@ footer a{margin-right:16px}
 
 <script>
 // Datos a completar
-var CONFIG={accessKey:"",email:"pedropabloflores@hotmail.com.ar",whatsapp:"5492644985457",instagram:"https://www.instagram.com/sanjuanhouses/",linkedin:"https://www.linkedin.com/in/pedro-pablo-flores-88abb0212"};
+var CONFIG={accessKey:"",email:"pedropabloflores@hotmail.com.ar",whatsapp:"5492644985457",instagram:"https://www.instagram.com/sanjuanhouses/",linkedin:"https://www.linkedin.com/in/pedro-pablo-flores-88abb0212",
+  // Enlace CSV de la planilla publicada (Archivo > Compartir > Publicar en la web > Propiedades > CSV). Vacío = ejemplos.
+  propiedadesCsv:""};
 ["ig","li","wa","wab","lk"].forEach(function(id){var e=document.getElementById(id);
   var wa=CONFIG.whatsapp?"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Hola, quiero hacer una consulta."):"#contacto";
   e.href=id==="ig"?CONFIG.instagram:(id==="wa"||id==="wab")?wa:CONFIG.linkedin;});
@@ -332,6 +338,81 @@ document.getElementById("f").addEventListener("submit",function(ev){
   .catch(function(){viaCorreo("No pudimos enviar la consulta automáticamente. Podés enviarla desde tu correo o escribirnos por WhatsApp.");})
   .then(function(){btn.disabled=false;btn.textContent="Enviar consulta";});
 });
+
+
+// Galería de fotos
+(function(){
+function open(urls,alt,i0){
+ var i=i0,lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Fotos de "+alt);
+ var im=document.createElement("img"),c=document.createElement("div");c.className="lc";
+ function mk(cls,t,l,f){var b=document.createElement("button");b.type="button";b.className=cls;b.textContent=t;b.setAttribute("aria-label",l);b.onclick=function(e){e.stopPropagation();f();};return b;}
+ function show(){i=(i+urls.length)%urls.length;im.src=urls[i];im.alt=alt+" (foto "+(i+1)+" de "+urls.length+")";c.textContent=(i+1)+" / "+urls.length;}
+ function close(){document.removeEventListener("keydown",key);lb.remove();document.body.style.overflow="";}
+ function key(e){if(e.key==="Escape")close();else if(e.key==="ArrowLeft"){i--;show();}else if(e.key==="ArrowRight"){i++;show();}}
+ lb.appendChild(im);lb.appendChild(c);
+ lb.appendChild(mk("lx","\u00d7","Cerrar",close));
+ if(urls.length>1){lb.appendChild(mk("lp","\u2039","Foto anterior",function(){i--;show();}));lb.appendChild(mk("ln","\u203a","Foto siguiente",function(){i++;show();}));}
+ lb.onclick=close;im.onclick=function(e){e.stopPropagation();};
+ document.addEventListener("keydown",key);document.body.style.overflow="hidden";document.body.appendChild(lb);show();}
+window.sjhGal=function(box,urls,alt){
+ box.textContent="";var tr=document.createElement("div");tr.className="gtrack";
+ urls.forEach(function(u,k){var im=document.createElement("img");im.src=u;im.alt=alt+" (foto "+(k+1)+" de "+urls.length+")";im.decoding="async";if(k)im.loading="lazy";im.referrerPolicy="no-referrer";im.onclick=function(){open(urls,alt,k);};tr.appendChild(im);});
+ box.appendChild(tr);if(urls.length<2)return;
+ var cnt=document.createElement("div");cnt.className="gcount";cnt.textContent="1 / "+urls.length;
+ function btn(cls,t,l,d){var b=document.createElement("button");b.type="button";b.className="gbtn "+cls;b.textContent=t;b.setAttribute("aria-label",l);b.onclick=function(){tr.scrollBy({left:d*tr.clientWidth,behavior:"smooth"});};return b;}
+ box.appendChild(btn("gprev","\u2039","Foto anterior",-1));box.appendChild(btn("gnext","\u203a","Foto siguiente",1));box.appendChild(cnt);
+ tr.addEventListener("scroll",function(){cnt.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+urls.length;});};
+Array.prototype.forEach.call(document.querySelectorAll(".gal[data-fotos]"),function(g){window.sjhGal(g,g.getAttribute("data-fotos").split("|"),g.getAttribute("data-alt")||"Propiedad");});
+})();
+
+// Propiedades desde Google Sheets
+(function(){
+var url=CONFIG.propiedadesCsv,box=document.getElementById("props");
+if(!url||!box)return;
+function parseCSV(t){var rows=[],r=[],f="",q=false,i,c;
+ for(i=0;i<t.length;i++){c=t.charAt(i);
+  if(q){if(c==='"'){if(t.charAt(i+1)==='"'){f+='"';i++;}else q=false;}else f+=c;}
+  else if(c==='"')q=true;
+  else if(c===","){r.push(f);f="";}
+  else if(c==="\n"){r.push(f);rows.push(r);r=[];f="";}
+  else if(c!=="\r")f+=c;}
+ if(f!==""||r.length){r.push(f);rows.push(r);}
+ return rows;}
+function norm(x){return String(x||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function imgUrl(u){u=String(u||"").trim();if(!u)return "";
+ var m=u.match(/\/d\/([\w-]+)/)||u.match(/[?&]id=([\w-]+)/);
+ if(/^https:\/\/(drive|docs)\.google\.com\//.test(u)&&m)return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";
+ return /^https:\/\//.test(u)?u:"";}
+function link(u){u=String(u||"").trim();return /^https:\/\//.test(u)?u:"";}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function msg(t){box.textContent="";box.appendChild(el("p","props-msg",t));}
+function card(d){
+ var est=norm(d.estado),a=el("article","prop"+(est==="vendida"?" vendida":est==="reservada"?" reservada":""));
+ var us=String(d.foto||"").split(/[\s|;]+/).map(imgUrl).filter(Boolean),ph=function(t){return el("div","ph",t);};
+ if(us.length){var g=el("div","gal");window.sjhGal(g,us,d.titulo);a.appendChild(g);}
+ else a.appendChild(ph("Foto próximamente"));
+ var b=el("div","b"),tag=[d.operacion,d.tipo].filter(Boolean).join(" · ");
+ if(tag)b.appendChild(el("p","tag",tag));
+ b.appendChild(el("h3",null,d.titulo));
+ if(d.zona)b.appendChild(el("p","zona",d.zona));
+ if(d.datos)b.appendChild(el("p",null,d.datos));
+ if(d.precio)b.appendChild(el("p","precio",d.precio));
+ if(d.descripcion){var dt=el("details"),sm=el("summary","","Ver descripción completa");dt.appendChild(sm);dt.appendChild(el("p",null,d.descripcion));b.appendChild(dt);}
+ var v=link(d.video);
+ if(v){var av=el("a","vid","Ver video");av.href=v;av.target="_blank";av.rel="noopener";b.appendChild(av);}
+ if(est!=="vendida"){var c=el("a","consulta","Consultar por esta propiedad");
+  c.href=CONFIG.whatsapp?"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Hola, me interesa: "+d.titulo):"#contacto";
+  if(CONFIG.whatsapp){c.target="_blank";c.rel="noopener";}b.appendChild(c);}
+ a.appendChild(b);return a;}
+fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http");return r.text();}).then(function(t){
+ var rows=parseCSV(t),h=(rows.shift()||[]).map(norm),list=[];
+ rows.forEach(function(r){var d={};h.forEach(function(k,i){d[k]=(r[i]||"").trim();});
+  if(norm(d.publicar)==="si"&&d.titulo)list.push(d);});
+ var n=document.getElementById("demoNote");if(n)n.remove();
+ if(!list.length){msg("Próximamente nuevas propiedades. Consultanos por WhatsApp.");return;}
+ box.textContent="";list.forEach(function(d){box.appendChild(card(d));});
+}).catch(function(){var n=document.getElementById("demoNote");if(n)n.remove();msg("No pudimos cargar las propiedades en este momento. Consultanos por WhatsApp.");});
+})();
 </script>
 </body>
 </html>
