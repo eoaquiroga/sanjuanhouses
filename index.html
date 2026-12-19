@@ -48,6 +48,9 @@ nav a:hover{color:var(--ink)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .direct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)}
 .direct span{margin-right:6px}
+.direct .dh{width:100%;font-weight:600;margin:0}
+.direct .dn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;width:100%}
+.direct .dn span{min-width:11.5em}
 .btn.sm{padding:10px 16px;font-size:.95rem}
 .skyline{display:block;width:100%;height:auto;margin-top:56px}
 .creds{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
@@ -120,7 +123,12 @@ textarea{min-height:90px;resize:vertical}
 .ok.on{display:block}
 .ok p{margin:0 0 .6em}
 .wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:#167A3E;color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.wa-float{border:0;cursor:pointer;font:inherit;font-weight:600}
 .wa-float:hover{background:#1B8F49}
+.wa-menu{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:31;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:grid;gap:4px}
+.wa-menu[hidden]{display:none}
+.wa-menu a{display:block;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wa-menu a:hover,.wa-menu a:focus-visible{background:var(--bg)}
 .wa-float svg{width:22px;height:22px;flex:none}
 footer{padding:36px 0;font-size:.92rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -148,7 +156,10 @@ footer a{margin-right:16px}
   <p>Inmobiliaria en San Juan especializada en compraventa. Te acompaño desde la tasación hasta la escritura, con un solo profesional a cargo.</p>
   <ul class="creds"><li>Corredor inmobiliario</li><li>Abogado</li><li>Escribano</li><li>Asesor contable</li></ul>
   <div class="cta"><a class="btn" href="#contacto">Contame qué buscás</a><a class="btn ghost" href="#propiedades">Ver propiedades</a></div>
-  <div class="direct"><span>Contacto directo: +54 9 264 498-5457</span><a class="btn sm" id="call" href="#contacto">Llamar</a><a class="btn sm ghost" id="wa2" href="#contacto">WhatsApp</a><a class="btn sm ghost" id="mail" href="#contacto">Correo</a></div>
+  <div class="direct"><span class="dh">Contacto directo</span>
+    <div class="dn"><span>+54 9 264 447-7532</span><a class="btn sm" id="call1" href="#contacto">Llamar</a><a class="btn sm ghost" id="wa1" href="#contacto">WhatsApp</a></div>
+    <div class="dn"><span>+54 9 264 498-5457</span><a class="btn sm" id="call2" href="#contacto">Llamar</a><a class="btn sm ghost" id="wa2" href="#contacto">WhatsApp</a></div>
+    <div class="dn"><a class="btn sm ghost" id="mail" href="#contacto">Correo</a></div></div>
 </div>
 <svg class="skyline" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
   <path d="M0 140V92L90 60L170 96L260 40L350 88L430 62L520 100L620 30L710 84L800 56L900 98L990 48L1090 90L1200 64V140Z" fill="#C9D3E0" opacity=".18"/>
@@ -290,27 +301,36 @@ footer a{margin-right:16px}
 
 <footer><div class="wrap">
   <div>© San Juan Houses · San Juan, Argentina<br>sanjuanhouses.com.ar<br>Matrícula de corredor inmobiliario N.º 357</div>
-  <div><a href="#" id="ig">Instagram</a><a href="#" id="li">LinkedIn</a><a href="#" id="wa">WhatsApp</a></div>
+  <div><a href="#" id="ig">Instagram</a><a href="#" id="li">LinkedIn</a><a href="#" id="waf1">WhatsApp 264 447-7532</a><a href="#" id="waf2">WhatsApp 264 498-5457</a></div>
 </div></footer>
 
-<a class="wa-float" id="wab" href="#contacto" rel="noopener" aria-label="Escribir por WhatsApp">
+<button type="button" class="wa-float" id="wab" aria-label="Escribir por WhatsApp" aria-haspopup="true" aria-expanded="false" aria-controls="wam">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
   <span>Escribime</span>
-</a>
+</button>
+<div class="wa-menu" id="wam" hidden><a id="wam1" href="#contacto" target="_blank" rel="noopener">264 447-7532</a><a id="wam2" href="#contacto" target="_blank" rel="noopener">264 498-5457</a></div>
 
 <script>
 // Datos a completar
-var CONFIG={accessKey:"",email:"pedropabloflores@hotmail.com.ar",whatsapp:"5492644985457",instagram:"https://www.instagram.com/sanjuanhouses/",linkedin:"https://www.linkedin.com/in/pedro-pablo-flores-88abb0212",
+var CONFIG={accessKey:"",email:"pedropabloflores@hotmail.com.ar",whatsapp:"5492644477532",telefonos:["5492644477532","5492644985457"],instagram:"https://www.instagram.com/sanjuanhouses/",linkedin:"https://www.linkedin.com/in/pedro-pablo-flores-88abb0212",
   // Enlace CSV de la planilla publicada (Archivo > Compartir > Publicar en la web > Propiedades > CSV). Vacío = ejemplos.
   propiedadesCsv:""};
-["ig","li","wa","wab","lk"].forEach(function(id){var e=document.getElementById(id);
-  var wa=CONFIG.whatsapp?"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Hola, quiero hacer una consulta."):"#contacto";
-  e.href=id==="ig"?CONFIG.instagram:(id==="wa"||id==="wab")?wa:CONFIG.linkedin;});
+["ig","li"].forEach(function(id){document.getElementById(id).href=id==="ig"?CONFIG.instagram:CONFIG.linkedin;});
+function waLink(n){return "https://wa.me/"+n+"?text="+encodeURIComponent("Hola, quiero hacer una consulta.");}
 (function(){
-  var n=CONFIG.whatsapp;
-  if(n){document.getElementById("call").href="tel:+"+n;
-    document.getElementById("wa2").href="https://wa.me/"+n+"?text="+encodeURIComponent("Hola, quiero hacer una consulta.");}
+  var t=CONFIG.telefonos;
+  t.forEach(function(n,k){var q=k+1;
+    document.getElementById("call"+q).href="tel:+"+n;
+    document.getElementById("wa"+q).href=waLink(n);
+    document.getElementById("waf"+q).href=waLink(n);
+    var m=document.getElementById("wam"+q);m.href=waLink(n);});
   document.getElementById("mail").href="mailto:"+CONFIG.email;
+  var b=document.getElementById("wab"),m=document.getElementById("wam");
+  function cerrar(){m.hidden=true;b.setAttribute("aria-expanded","false");}
+  b.addEventListener("click",function(e){e.stopPropagation();var abre=m.hidden;m.hidden=!abre;b.setAttribute("aria-expanded",String(abre));});
+  document.addEventListener("click",function(e){if(!m.hidden&&!m.contains(e.target))cerrar();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){cerrar();b.focus();}});
+  m.addEventListener("click",cerrar);
 })();
 document.getElementById("f").addEventListener("submit",function(ev){
   ev.preventDefault();
